@@ -1,46 +1,57 @@
-/* Module for handling specific routes for stock data */
-import { stocks } from './data-provider-es.mjs';
+import { artists } from './artist-data-provider.mjs';
 
-// error messages need to be returned in JSON format
 const jsonMessage = (msg) => {
     return { message: msg };
 };
 
-// return all the stocks when a root request arrives
-const handleAllStocks = (app) => {
-    app.get('/', (req, resp) => {
-        resp.json(stocks);
+// 1. Return all artists
+const handleAllArtists = (app) => {
+    app.get('/api/artists', (req, resp) => {
+        resp.json(artists);
     });
 };
 
-// return just the requested stock
-const handleSingleSymbol = (app) => {
-    app.get('/stock/:symbol', (req, resp) => {
-        const symbolToFind = req.params.symbol.toUpperCase();
-        const matches = stocks.filter(obj => symbolToFind === obj.symbol);
+// 2. Return single artist with supplied ArtistId
+const handleSingleArtist = (app) => {
+    app.get('/api/artists/:id', (req, resp) => {
+        const idToFind = parseInt(req.params.id);
+        const matches = artists.filter(obj => obj.ArtistId === idToFind);
         if (matches.length > 0) {
             resp.json(matches);
         } else {
-            resp.json(jsonMessage(`Symbol ${symbolToFind} not found`));
+            resp.json(jsonMessage(`Artist ID ${req.params.id} not found`));
         }
     });
 };
 
-// return all the stocks whose name contains the supplied text
+// 3. Return all artists with specified Nationality (case-insensitive)
+const handleNationalitySearch = (app) => {
+    app.get('/api/artists/nationality/:value', (req, resp) => {
+        const natToFind = req.params.value.toLowerCase();
+        const matches = artists.filter(obj => 
+            obj.Nationality && obj.Nationality.toLowerCase() === natToFind
+        );
+        if (matches.length > 0) {
+            resp.json(matches);
+        } else {
+            resp.json(jsonMessage(`No artists found with nationality ${req.params.value}`));
+        }
+    });
+};
+
+// 4. Return all artists whose LastName starts with specified value (case-insensitive)
 const handleNameSearch = (app) => {
-    app.get('/stock/name/:substring', (req, resp) => {
-        const substring = req.params.substring.toLowerCase();
-        const matches = stocks.filter(obj => obj.name.toLowerCase().includes(substring));
+    app.get('/api/artists/name/:value', (req, resp) => {
+        const prefix = req.params.value.toLowerCase();
+        const matches = artists.filter(obj => 
+            obj.LastName && obj.LastName.toLowerCase().startsWith(prefix)
+        );
         if (matches.length > 0) {
             resp.json(matches);
         } else {
-            resp.json(jsonMessage(`No symbol matches found for ${substring}`));
+            resp.json(jsonMessage(`No artist matches found starting with ${req.params.value}`));
         }
     });
 };
 
-export {
-    handleAllStocks,
-    handleSingleSymbol,
-    handleNameSearch
-};
+export { handleAllArtists, handleSingleArtist, handleNationalitySearch, handleNameSearch };
