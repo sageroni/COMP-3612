@@ -14,7 +14,7 @@ router.handleSingleSymbol(app);
 router.handleNameSearch(app);
 
 // use express to listen to port
-let port = 8080;
+let port = process.env.PORT;
 app.listen(port, () => {
     console.log("Server running at port = " + port);
 });
