@@ -4,33 +4,31 @@ const jsonMessage = (msg) => {
     return { message: msg };
 };
 
-// 1. Return all artists
+// /api/artists - Returns JSON for all artists
 const handleAllArtists = (app) => {
     app.get('/api/artists', (req, resp) => {
         resp.json(artists);
     });
 };
 
-// 2. Return single artist with supplied ArtistId
+// /api/artists/id - Return JSON for single artist with the supplied ArtistId
 const handleSingleArtist = (app) => {
     app.get('/api/artists/:id', (req, resp) => {
-        const idToFind = parseInt(req.params.id);
-        const matches = artists.filter(obj => obj.ArtistId === idToFind);
+        const idToFind = req.params.id;
+        const matches = artists.filter(obj => idToFind === obj.ArtistID);
         if (matches.length > 0) {
             resp.json(matches);
         } else {
-            resp.json(jsonMessage(`Artist ID ${req.params.id} not found`));
+            resp.json(jsonMessage(`Artist ID ${idToFind} not found`));
         }
     });
 };
 
-// 3. Return all artists with specified Nationality (case-insensitive)
+// /api/artists/nationality/value - Case-insensitive match on Nationality
 const handleNationalitySearch = (app) => {
     app.get('/api/artists/nationality/:value', (req, resp) => {
-        const natToFind = req.params.value.toLowerCase();
-        const matches = artists.filter(obj => 
-            obj.Nationality && obj.Nationality.toLowerCase() === natToFind
-        );
+        const nationality = req.params.value.toLowerCase();
+        const matches = artists.filter(obj => obj.Nationality.toLowerCase() === nationality);
         if (matches.length > 0) {
             resp.json(matches);
         } else {
@@ -39,19 +37,22 @@ const handleNationalitySearch = (app) => {
     });
 };
 
-// 4. Return all artists whose LastName starts with specified value (case-insensitive)
+// /api/artists/name/value - Case-insensitive startsWith match on LastName
 const handleNameSearch = (app) => {
     app.get('/api/artists/name/:value', (req, resp) => {
-        const prefix = req.params.value.toLowerCase();
-        const matches = artists.filter(obj => 
-            obj.LastName && obj.LastName.toLowerCase().startsWith(prefix)
-        );
+        const substring = req.params.value.toLowerCase();
+        const matches = artists.filter(obj => obj.LastName.toLowerCase().startsWith(substring));
         if (matches.length > 0) {
             resp.json(matches);
         } else {
-            resp.json(jsonMessage(`No artist matches found starting with ${req.params.value}`));
+            resp.json(jsonMessage(`No artists found starting with ${req.params.value}`));
         }
     });
 };
 
-export { handleAllArtists, handleSingleArtist, handleNationalitySearch, handleNameSearch };
+export { 
+    handleAllArtists, 
+    handleSingleArtist, 
+    handleNationalitySearch, 
+    handleNameSearch 
+};
