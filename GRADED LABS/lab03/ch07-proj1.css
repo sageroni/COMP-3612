@@ -8,60 +8,52 @@
     --header-height: 8em;
     --image-size: 100%;
 }
+
 body {
-    font-family:   Roboto, Arial, sans-serif;
+    font-family: Roboto, Arial, sans-serif;
     font-size: 1em;
     background-color: var(--color-back-light);
 }
+
+/* Step 2: header is a flex container */
 header {
-   padding: 0 var(--spacer-base);
-   background-color: var(--color-back-dark);
-   height: var(--header-height);
-   display: flex;
-   justify-content: space-between;
+    padding: 0 var(--spacer-base);
+    background-color: var(--color-back-dark);
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 header h1 {
-    margin: 0;   
+    margin: 0;
     font-size: var(--header-font-size);
     color: white;
-    justify-content: right;
-    display: flex;
-    padding: 1.4em 0em 1.4em 0.5em;
-    margin: 0;
 }
+
 header h1 span {
     color: var(--color-primary);
-    justify-content: left;
-    display: inline-flex;
-    padding-right: 5%;
 }
 
 header img {
-    align-items: right;
-    justify-content: right;
-    display: inline-block;
     width: 2rem;
     height: 2rem;
-    padding: 2.7rem 0.2rem 2.5rem 0;
-
 }
 
-.cards {
-    width: 100%;
-    height: auto;
+/* Step 4: container is a flex container */
+.container {
+    display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
 }
 
-.container {
-    align-items: center;
+/* Step 5: cards is a flex container */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    height: auto;
     width: 100%;
-    margin-left: 0rem;
-    margin-left: 0rem;
-    grid-template-columns: repeat(4, 1fr);
 }
 
 button {
@@ -71,37 +63,40 @@ button {
     border: none;
     border-radius: 0.25rem;
     cursor: pointer;
-    align-items: left;
 }
 
+/* Step 3: card width */
 .card {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
-	background: white;
-	margin-bottom: 4em;
+    background: white;
+    margin-bottom: 4em;
     width: 24%;
-    height: auto;
-    margin-right: 0.60%;
 }
-.card-content p {
-	padding: 0.5em 1.4em 0 1.4em;
-	font-size: var(--card-font-size);   
-}
-.card-actions {
-	padding: 0.5em 1.4em;
-	font-size: var(--card-font-size);      
-}
-/* 
-add your styles here */
 
-.thumbnail {
-    width: 100%;
-    margin: 0;
+/* Step 7: shadow on card hover */
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
-.thumbnail img {
-    width: 100%;
-    height: auto;
-    display: inline-block;
+
+.card-content p {
+    padding: 0.5em 1.4em 0 1.4em;
+    font-size: var(--card-font-size);
+}
+
+.card-actions {
+    padding: 0.5em 1.4em;
+    font-size: var(--card-font-size);
+}
+
+/* Step 7: button hidden until card hover, with 1s fade */
+.card button {
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.card:hover button {
+    opacity: 1;
 }
 
 figure {
@@ -109,11 +104,43 @@ figure {
     padding: 0;
 }
 
-header h1 img {
-    justify-content: right;
+.thumbnail {
+    width: 100%;
+    margin: 0;
 }
 
-/* styles for mobile protrait screen */
+/* Step 6: images scale down to fit */
+.thumbnail img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    display: inline-block;
+}
 
+/* Step 7: saturation boost on book cover hover */
+.thumbnail img:hover {
+    filter: saturate(150%);
+}
 
-/* styles for tablet portrait and mobile landscape screens */
+/* Steps 8 and 9: styles for mobile portrait screen */
+@media screen and (max-width: 480px) {
+    :root {
+        --card-font-size: 100%;
+        --header-font-size: 24px;
+        --header-height: 4em;
+    }
+    .card {
+        width: 100%;
+    }
+}
+
+/* Steps 8 and 9: styles for tablet portrait and mobile landscape screens */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    :root {
+        --card-font-size: 100%;
+        --header-height: 5em;
+    }
+    .card {
+        width: 45%;
+    }
+}
