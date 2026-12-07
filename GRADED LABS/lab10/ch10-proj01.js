@@ -8,8 +8,9 @@ document.addEventListener("DOMContentLoaded", function() {
    const heading = aside.querySelector("h2");
    const fieldset = aside.querySelector("fieldset");
 
-   let schemes = [];
+   let schemes = [];   // saved so the click handler can search it
 
+   // Show the loader before the fetch
    loader.style.display = "block";
 
    fetch(url)
@@ -20,9 +21,11 @@ document.addEventListener("DOMContentLoaded", function() {
       })
       .catch(err => console.error(err))
       .finally(() => {
+         // Hide the loader once the data is retrieved
          loader.style.display = "none";
       });
 
+   // Build the scheme list in <article>
    function displaySchemes(data) {
       article.innerHTML = "";
 
@@ -58,6 +61,7 @@ document.addEventListener("DOMContentLoaded", function() {
       });
    }
 
+   // Event delegation: a single handler on the parent
    article.addEventListener("click", function(e) {
       if (e.target.nodeName === "BUTTON") {
          const id = e.target.getAttribute("data-id");
@@ -68,6 +72,7 @@ document.addEventListener("DOMContentLoaded", function() {
       }
    });
 
+   // Show the clicked scheme's details in <aside>
    function displayDetails(item) {
       heading.textContent = item.title;
       fieldset.innerHTML = "";
