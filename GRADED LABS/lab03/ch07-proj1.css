@@ -8,14 +8,12 @@
     --header-height: 8em;
     --image-size: 100%;
 }
-
 body {
     font-family: Roboto, Arial, sans-serif;
     font-size: 1em;
     background-color: var(--color-back-light);
 }
-
-/* Step 2: header is a flex container */
+/* Step 2*/
 header {
     padding: 0 var(--spacer-base);
     background-color: var(--color-back-dark);
@@ -24,38 +22,32 @@ header {
     justify-content: space-between;
     align-items: center;
 }
-
 header h1 {
     margin: 0;
     font-size: var(--header-font-size);
     color: white;
 }
-
 header h1 span {
     color: var(--color-primary);
 }
-
 header img {
     width: 2rem;
     height: 2rem;
 }
-
-/* Step 4: container is a flex container */
+/* Step 4*/
 .container {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
 }
-
-/* Step 5: cards is a flex container */
+/* Step 5*/
 .cards {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
 }
-
 button {
     padding: 0.5em 1em;
     background-color: var(--color-primary);
@@ -64,8 +56,7 @@ button {
     border-radius: 0.25rem;
     cursor: pointer;
 }
-
-/* Step 3: card width */
+/* Step 3*/
 .card {
     display: flex;
     flex-wrap: wrap;
@@ -73,56 +64,46 @@ button {
     margin-bottom: 4em;
     width: 24%;
 }
-
-/* Step 7: shadow on card hover */
+/* Step 7*/
 .card:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
-
 .card-content p {
     padding: 0.5em 1.4em 0 1.4em;
     font-size: var(--card-font-size);
 }
-
 .card-actions {
     padding: 0.5em 1.4em;
     font-size: var(--card-font-size);
 }
-
-/* Step 7: button hidden until card hover, with 1s fade */
+/* Step 7*/
 .card button {
     opacity: 0;
     transition: opacity 1s;
 }
-
 .card:hover button {
     opacity: 1;
 }
-
 figure {
     margin: 0;
     padding: 0;
 }
-
 .thumbnail {
     width: 100%;
     margin: 0;
 }
-
-/* Step 6: images scale down to fit */
+/* Step 6*/
 .thumbnail img {
     max-width: 100%;
     width: 100%;
     height: auto;
     display: inline-block;
 }
-
-/* Step 7: saturation boost on book cover hover */
+/* Step 7*/
 .thumbnail img:hover {
     filter: saturate(150%);
 }
-
-/* Steps 8 and 9: styles for mobile portrait screen */
+/* Steps 8 and 9*/
 @media screen and (max-width: 480px) {
     :root {
         --card-font-size: 100%;
@@ -133,8 +114,6 @@ figure {
         width: 100%;
     }
 }
-
-/* Steps 8 and 9: styles for tablet portrait and mobile landscape screens */
 @media screen and (min-width: 481px) and (max-width: 768px) {
     :root {
         --card-font-size: 100%;
